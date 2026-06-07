@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LMS Platform Comparison Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark:   #0D1B2A;
+    --mid:    #1B3A5C;
+    --accent: #2D7DD2;
+    --gold:   #F4A620;
+    --light:  #F0F5FB;
+    --muted:  #6B7C93;
+    --border: #D0DCE8;
+    --white:  #ffffff;
+    --green:  #1A7A4A;
+    --red:    #B03030;
+    --card-radius: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f7f9fc;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────────── */
+  .hero {
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 24px 72px;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: #162330;
+    top: -120px; right: -100px;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: #1a2d40;
+    bottom: -80px; left: -60px;
+  }
+  .hero-accent-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent);
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 5px 16px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 52px);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    color: #7AADD8;
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 32px;
+    letter-spacing: 0.02em;
+  }
+  .hero-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+  .platform-pill {
+    background: rgba(45,125,210,0.15);
+    border: 1px solid rgba(45,125,210,0.3);
+    color: #7AADD8;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 999px;
+  }
+  .hero-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 36px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(45,125,210,0.35);
+  }
+  .hero-btn:hover { background: #2268b8; transform: translateY(-2px); }
+  .hero-byline {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: #4A7A9B;
+    font-size: 12px;
+  }
+  .hero-byline strong { color: var(--white); font-size: 13px; }
+
+  /* ── LAYOUT ───────────────────────────────────────────────────── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 56px 0; }
+  section + section { border-top: 1px solid var(--border); }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  /* ── COMPARISON TABLE ─────────────────────────────────────────── */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    padding: 11px 10px;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--white);
+    text-align: center;
+  }
+  thead th:first-child {
+    background: var(--dark);
+    text-align: left;
+    border-radius: 8px 0 0 0;
+    width: 140px;
+  }
+  th.kajabi    { background: #1A4A7A; }
+  th.thinkific { background: #0E5F4A; }
+  th.teachable { background: #5A1A6A; }
+  th.learnworlds { background: #7A3A0A; }
+  th.mighty    { background: #1A5A6A; border-radius: 0 8px 0 0; }
+
+  tbody tr:nth-child(even) td { background: var(--light); }
+  tbody tr:nth-child(odd)  td { background: var(--white); }
+  tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    color: var(--dark);
+  }
+  tbody td:first-child {
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--muted);
+    background: #f7f9fc !important;
+    border-right: 1px solid var(--border);
+  }
+  .yes  { color: var(--green); font-weight: 700; }
+  .no   { color: var(--red); }
+  .best { color: var(--accent); font-weight: 700; }
+  .warn { color: #B07020; }
+
+  /* ── QUICK PICK ───────────────────────────────────────────────── */
+  .quick-pick {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .qp-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .qp-arrow {
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .qp-text { font-size: 13px; color: var(--muted); }
+  .qp-val  { font-size: 13px; font-weight: 600; color: var(--dark); }
+
+  /* ── PLATFORM CARDS ───────────────────────────────────────────── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--white);
+  }
+  .card-tagline {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 400;
+  }
+  .card-body { padding: 18px 20px; }
+  .card-row { margin-bottom: 14px; }
+  .card-row:last-child { margin-bottom: 0; }
+  .card-row-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .label-ideal   { color: var(--muted); }
+  .label-strength{ color: var(--green); }
+  .label-watch   { color: var(--red); }
+  .card-row-text { font-size: 13px; color: var(--dark); line-height: 1.55; }
+
+  /* platform header colors */
+  .card.kajabi     .card-header { background: #1A4A7A; }
+  .card.thinkific  .card-header { background: #0E5F4A; }
+  .card.teachable  .card-header { background: #5A1A6A; }
+  .card.learnworlds .card-header { background: #7A3A0A; }
+  .card.mighty     .card-header { background: #1A5A6A; }
+
+  /* ── CTA ──────────────────────────────────────────────────────── */
+  .cta-section {
+    background: var(--dark);
+    border-radius: var(--card-radius);
+    padding: 48px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: #162330;
+    top: -80px; right: -60px;
+  }
+  .cta-section::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: #1a2d40;
+    bottom: -50px; left: -40px;
+  }
+  .cta-inner { position: relative; z-index: 2; }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 4vw, 28px);
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .cta-section p {
+    color: #A8C4E0;
+    font-size: 14px;
+    max-width: 520px;
+    margin: 0 auto 10px;
+    line-height: 1.7;
+  }
+  .cta-highlight {
+    color: var(--gold) !important;
+    font-weight: 600;
+    font-size: 13px !important;
+    margin-bottom: 28px !important;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 15px 40px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 24px rgba(45,125,210,0.4);
+    margin-bottom: 20px;
+  }
+  .cta-btn:hover { background: #2268b8; transform: translateY(-2px); }
+  .cta-linkedin {
+    display: block;
+    color: #6A9ABF;
+    font-size: 13px;
+    text-decoration: none;
+    margin-top: 4px;
+  }
+  .cta-linkedin span { color: var(--gold); font-weight: 600; }
+  .cta-linkedin:hover span { text-decoration: underline; }
+
+  /* ── ABOUT ────────────────────────────────────────────────────── */
+  .about-section { padding-top: 48px; padding-bottom: 56px; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  @media (max-width: 600px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+  .about-text { font-size: 14px; color: var(--dark); line-height: 1.75; }
+  .about-links { display: flex; flex-direction: column; gap: 10px; }
+  .about-link-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .about-link-row:hover { border-color: var(--accent); }
+  .about-link-label { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; min-width: 60px; }
+  .about-link-val   { font-size: 13px; color: var(--dark); }
+
+  /* ── FOOTER ───────────────────────────────────────────────────── */
+  footer {
+    background: var(--dark);
+    text-align: center;
+    padding: 20px 24px;
+    color: #4A7A9B;
+    font-size: 12px;
+    border-top: 3px solid var(--accent);
+  }
+
+  /* ── ANIMATIONS ───────────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner > * {
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-inner > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-inner > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero-inner > *:nth-child(4) { animation-delay: 0.35s; }
+  .hero-inner > *:nth-child(5) { animation-delay: 0.42s; }
+  .hero-inner > *:nth-child(6) { animation-delay: 0.50s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-accent-bar"></div>
+  <div class="hero-inner">
+    <h1>LMS Platform<br><span>Comparison Guide</span></h1>
+    <p class="hero-sub">For Coaches &amp; Course Creators</p>
+    <div class="hero-platforms">
+      <span class="platform-pill">Kajabi</span>
+      <span class="platform-pill">Thinkific</span>
+      <span class="platform-pill">Teachable</span>
+      <span class="platform-pill">LearnWorlds</span>
+      <span class="platform-pill">Mighty Networks</span>
+    </div>
+    <a href="https://calendly.com/shabdullah081/30min" target="_blank" class="hero-btn">→ Book a Free 30-Min Call</a>
+    <div class="hero-byline">
+      By <strong>Abdullah Faisal</strong> — No-Code &amp; AI Systems Builder<br>
+      80+ LMS projects delivered across the UK &amp; USA
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<div style="background:#fff;">
+<div class="container">
+<section>
+  <div class="section-label">Side-by-Side</div>
+  <h2 class="section-title">Full Platform Comparison</h2>
+  <p class="section-desc">Five platforms. The metrics that actually matter. No filler.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th class="kajabi">Kajabi</th>
+          <th class="thinkific">Thinkific</th>
+          <th class="teachable">Teachable</th>
+          <th class="learnworlds">LearnWorlds</th>
+          <th class="mighty">Mighty Networks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Starting price</td>
+          <td>$149/mo</td>
+          <td>$36/mo</td>
+          <td>$39/mo</td>
+          <td>$24/mo</td>
+          <td>$33/mo</td>
+        </tr>
+        <tr>
+          <td>Transaction fee</td>
+          <td class="yes">None</td>
+          <td class="yes">None</td>
+          <td class="warn">5% basic</td>
+          <td class="warn">$5 starter</td>
+          <td class="yes">None</td>
+        </tr>
+        <tr>
+          <td>Email &amp; CRM built-in</td>
+          <td class="yes">✓</td>
+          <td class="no">✗</td>
+          <td class="no">✗</td>
+          <td class="no">✗</td>
+          <td class="no">✗</td>
+        </tr>
+        <tr>
+          <td>Native sales funnels</td>
+          <td class="yes">✓</td>
+          <td class="no">✗</td>
+          <td class="no">✗</td>
+          <td class="warn">Partial</td>
+          <td class="no">✗</td>
+        </tr>
+        <tr>
+          <td>Community features</td>
+          <td>Basic</td>
+          <td>Basic</td>
+          <td class="no">None</td>
+          <td>Good</td>
+          <td class="best">★ Best</td>
+        </tr>
+        <tr>
+          <td>Course interactivity</td>
+          <td>Standard</td>
+          <td>Standard</td>
+          <td>Standard</td>
+          <td class="best">★ Best</td>
+          <td>Basic</td>
+        </tr>
+        <tr>
+          <td>White-label mobile app</td>
+          <td class="no">✗</td>
+          <td class="no">✗</td>
+          <td class="no">✗</td>
+          <td class="warn">Add-on</td>
+          <td class="yes">✓</td>
+        </tr>
+        <tr>
+          <td>Ease of setup</td>
+          <td>●●●●○</td>
+          <td class="yes">●●●●●</td>
+          <td class="yes">●●●●●</td>
+          <td>●●●○○</td>
+          <td>●●●○○</td>
+        </tr>
+        <tr>
+          <td>Best for scaling</td>
+          <td class="best">✓✓✓</td>
+          <td>✓✓</td>
+          <td>✓✓</td>
+          <td class="best">✓✓✓</td>
+          <td>✓✓</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:18px;margin:36px 0 14px;color:var(--dark);">Quick Pick</h3>
+  <div class="quick-pick">
+    <div class="qp-item">
+      <span class="qp-arrow">→</span>
+      <div><div class="qp-text">All-in-one stack</div><div class="qp-val">Kajabi</div></div>
+    </div>
+    <div class="qp-item">
+      <span class="qp-arrow">→</span>
+      <div><div class="qp-text">Budget-conscious launch</div><div class="qp-val">Thinkific</div></div>
+    </div>
+    <div class="qp-item">
+      <span class="qp-arrow">→</span>
+      <div><div class="qp-text">Fastest to go live</div><div class="qp-val">Teachable</div></div>
+    </div>
+    <div class="qp-item">
+      <span class="qp-arrow">→</span>
+      <div><div class="qp-text">Interactive / compliance training</div><div class="qp-val">LearnWorlds</div></div>
+    </div>
+    <div class="qp-item">
+      <span class="qp-arrow">→</span>
+      <div><div class="qp-text">Community-led business</div><div class="qp-val">Mighty Networks</div></div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- PLATFORM SNAPSHOTS -->
+<div style="background:#f7f9fc;">
+<div class="container">
+<section>
+  <div class="section-label">Platform Snapshots</div>
+  <h2 class="section-title">What each platform actually does well</h2>
+  <p class="section-desc">And where it falls short.</p>
+
+  <div class="cards-grid">
+
+    <div class="card kajabi">
+      <div class="card-header">
+        <span class="card-name">Kajabi</span>
+        <span class="card-tagline">The all-in-one standard</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <div class="card-row-label label-ideal">Ideal for</div>
+          <div class="card-row-text">Established coaches who want email, funnels, courses, and CRM under one roof and are willing to pay for the convenience.</div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label label-strength">Key strength</div>
+          <div class="card-row-text">Nothing to integrate. Everything talks to everything natively.</div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label label-watch">Watch out for</div>
+          <div class="card-row-text">Expensive. You're paying for features you may not use yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card thinkific">
+      <div class="card-header">
+        <span class="card-name">Thinkific</span>
+        <span class="card-tagline">Clean, flexible, affordable</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <div class="card-row-label label-ideal">Ideal for</div>
+          <div class="card-row-text">Creators who want a polished course experience without the Kajabi price tag, and are happy using separate tools for email.</div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label label-strength">Key strength</div>
+          <div class="card-row-text">No transaction fees, free plan, straightforward builder.</div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label label-watch">Watch out for</div>
+          <div class="card-row-text">You'll need Mailchimp, ConvertKit, or similar alongside it.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card teachable">
+      <div class="card-header">
+        <span class="card-name">Teachable</span>
+        <span class="card-tagline">Fastest path to launch</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <div class="card-row-label label-ideal">Ideal for</div>
+          <div class="card-row-text">Coaches launching their first course who prioritise speed over customisation.</div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label label-strength">Key strength</div>
+          <div class="card-row-text">Intuitive setup. Clean checkout pages. Good affiliate tools.</div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label label-watch">Watch out for</div>
+          <div class="card-row-text">5% transaction fee on the basic plan. Limited if you want to scale.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card learnworlds">
+      <div class="card-header">
+        <span class="card-name">LearnWorlds</span>
+        <span class="card-tagline">Built for serious educators</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <div class="card-row-label label-ideal">Ideal for</div>
+          <div class="card-row-text">Training businesses, corporate L&amp;D, and coaches who need SCORM, certifications, or interactive video.</div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label label-strength">Key strength</div>
+          <div class="card-row-text">Most sophisticated course delivery of any platform on this list.</div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label label-watch">Watch out for</div>
+          <div class="card-row-text">Steeper learning curve. Overkill for a simple 5-module course.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mighty">
+      <div class="card-header">
+        <span class="card-name">Mighty Networks</span>
+        <span class="card-tagline">Community is the product</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <div class="card-row-label label-ideal">Ideal for</div>
+          <div class="card-row-text">Coaches whose business model is the ongoing community — courses are secondary, belonging is primary.</div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label label-strength">Key strength</div>
+          <div class="card-row-text">Unmatched community engagement. Spaces, events, live streaming.</div>
+        </div>
+        <div class="card-row">
+          <div class="card-row-label label-watch">Watch out for</div>
+          <div class="card-row-text">Course builder is basic. Not the right choice if courses are your core offer.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+</div>
+
+<!-- CTA -->
+<div style="background:#fff;">
+<div class="container">
+<section>
+  <div class="cta-section">
+    <div class="cta-inner">
+      <h2>Not sure which platform fits your business?</h2>
+      <p>I've built 80+ LMS and course platforms for coaches and training businesses across the UK and USA. In a free 30-minute call, I'll tell you exactly which platform fits your model — and what the build would actually involve.</p>
+      <p class="cta-highlight">No pitch. Just a straight answer.</p>
+      <a href="https://calendly.com/shabdullah081/30min" target="_blank" class="cta-btn">→ Book Your Free 30-Min Call</a>
+      <a href="https://www.linkedin.com/in/abdullah-faisal-6085b920a/" target="_blank" class="cta-linkedin">
+        Connect on LinkedIn — <span>linkedin.com/in/abdullahfaisal</span>
+      </a>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- ABOUT -->
+<div style="background:#f7f9fc;">
+<div class="container">
+<section class="about-section">
+  <div class="section-label">About the Author</div>
+  <h2 class="section-title">Abdullah Faisal</h2>
+  <div class="about-grid">
+    <p class="about-text">
+      No-Code &amp; AI Systems Builder with 3+ years delivering 80+ LMS and digital platform projects for coaches, consultants, and training businesses across the UK and USA. I build on Kajabi, Thinkific, Teachable, LearnWorlds, and Mighty Networks — and connect them with automation, CRM, and workflow systems so the whole business runs together, not just the platform.
+    </p>
+    <div class="about-links">
+      <a href="https://www.linkedin.com/in/abdullah-faisal-6085b920a/" target="_blank" class="about-link-row">
+        <span class="about-link-label">LinkedIn</span>
+        <span class="about-link-val">linkedin.com/in/abdullahfaisal</span>
+      </a>
+      <a href="https://calendly.com/shabdullah081/30min" target="_blank" class="about-link-row">
+        <span class="about-link-label">Book a call</span>
+        <span class="about-link-val">calendly.com/shabdullah081/30min</span>
+      </a>
+      <a href="mailto:shabdullah081@gmail.com" class="about-link-row">
+        <span class="about-link-label">Email</span>
+        <span class="about-link-val">shabdullah081@gmail.com</span>
+      </a>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Abdullah Faisal
+</footer>
+
+</body>
+</html>
