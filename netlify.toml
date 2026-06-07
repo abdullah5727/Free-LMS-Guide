@@ -1,0 +1,4 @@
+[[redirects]]
+  from = "/"
+  to = "/lms-comparison-guide.html"
+  status = 200
